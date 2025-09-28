@@ -1,0 +1,45 @@
+@import url("https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css");
+/* Main content area - Add this to your global styles or app.component.css */
+.main-content {
+  margin-left: 280px; /* Same as sidebar width */
+  min-height: 100vh;
+  transition: margin-left 0.3s ease;
+}
+
+/* If your router-outlet or main content doesn't have a wrapper, add this: */
+router-outlet + * {
+  margin-left: 280px;
+}
+
+/* Or if you have a specific container class for your pages: */
+.user-page-container,
+.client-page-container {
+  margin-left: 0 !important; /* Reset any existing margin */
+  width: calc(100vw - 280px); /* Full width minus sidebar */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .main-content,
+  router-outlet + *,
+  .user-page-container,
+  .client-page-container {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* Alternative approach - if you prefer to wrap everything in a layout container */
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.app-layout .sidebar-container {
+  flex-shrink: 0;
+}
+
+.app-layout .main-content {
+  flex: 1;
+  margin-left: 0;
+}

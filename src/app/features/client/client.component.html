@@ -1,0 +1,213 @@
+<div class="client-page-container d-flex flex-column align-items-center py-5">
+
+  <!-- Create Client Card -->
+  <div class="card client-card form-card mb-4">
+    <div class="card-header">
+      Create Client
+    </div>
+    <div class="card-body p-3">
+      <form [formGroup]="clientFormGroup" class="form-group">
+        <input type="hidden" formControlName="id">
+
+        <div class="mb-3">
+          <label for="name" class="form-label">Client Name</label>
+          <input 
+            type="text" 
+            id="name" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('name')"
+            formControlName="name"
+            placeholder="Enter client name (letters and spaces only)">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('name')">
+            {{ getFieldError('name') }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('email')"
+            [readonly]="!isInsert"
+            formControlName="email"
+            placeholder="Enter valid email address">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('email')">
+            {{ getFieldError('email') }}
+          </div>
+          <div class="form-text">
+            <small class="text-muted" *ngIf="isInsert">🔒 Email will be encrypted for security</small>
+            <small class="text-warning" *ngIf="!isInsert">⚠️ Email cannot be updated for security reasons</small>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="phone" class="form-label">Phone</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('phone')"
+            formControlName="phone"
+            placeholder="Enter phone number (10-15 digits)">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('phone')">
+            {{ getFieldError('phone') }}
+          </div>
+          <div class="form-text">
+            <small class="text-muted">🔒 Phone number will be encrypted for security</small>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea 
+            id="description" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('description')"
+            formControlName="description"
+            rows="3"
+            placeholder="Enter description (10-500 characters)"></textarea>
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('description')">
+            {{ getFieldError('description') }}
+          </div>
+        </div>
+
+        <div *ngIf="isInsert">
+          <button 
+            (click)="insert()" 
+            type="button" 
+            class="btn btn-success w-100 mt-3"
+            [disabled]="!isFormValid()">
+            Insert Client
+          </button>
+        </div>
+
+        <div *ngIf="!isInsert" class="d-flex gap-2">
+          <button 
+            (click)="update()" 
+            type="button" 
+            class="btn btn-warning w-50 mt-3"
+            [disabled]="!isFormValid()">
+            Update Client
+          </button>
+          <button (click)="revert()" type="button" class="btn btn-primary w-50 mt-3">Revert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Filter Card -->
+  <div class="card client-card form-card mb-4" style="width: 700px; min-height: auto;">
+    <div class="card-header">
+      Filter Clients
+    </div>
+    <div class="card-body p-3">
+      <form [formGroup]="filterForm" class="form-group">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="idFilter" class="form-label">ID</label>
+            <input 
+              type="number" 
+              id="idFilter" 
+              class="form-control" 
+              formControlName="idFilter"
+              placeholder="Filter by ID">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="emailFilter" class="form-label">Email</label>
+            <input 
+              type="text" 
+              id="emailFilter" 
+              class="form-control" 
+              formControlName="emailFilter"
+              placeholder="Filter by email">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="phoneFilter" class="form-label">Phone</label>
+            <input 
+              type="text" 
+              id="phoneFilter" 
+              class="form-control" 
+              formControlName="phoneFilter"
+              placeholder="Filter by phone">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <button 
+              type="button" 
+              class="btn btn-secondary w-100" 
+              (click)="clearFilters()">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Show Clients Card -->
+  <div class="card client-card table-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span>Show Clients</span>
+      <small class="text-muted">
+        Showing {{ filteredClients.length }} of {{ clients.length }} clients (sorted by ID ↑)
+      </small>
+    </div>
+    <div class="card-body table-responsive p-3">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email <small class="text-muted">🔒</small></th>
+            <th>Phone <small class="text-muted">🔒</small></th>
+            <th>Update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let client of filteredClients" [class.table-warning]="!isInsert && clientFormGroup.get('id')?.value === client.id">
+            <td>{{ client.id }}</td>
+            <td>{{ client.name }}</td>
+            <td>
+              <span class="d-inline-block text-truncate" style="max-width: 150px;" 
+                    [title]="getDecryptedEmail(client.email)">
+                {{ getDecryptedEmail(client.email) }}
+              </span>
+            </td>
+            <td>
+              <span class="d-inline-block text-truncate" style="max-width: 120px;"
+                    [title]="getDecryptedPhone(client.phone)">
+                {{ getDecryptedPhone(client.phone) }}
+              </span>
+            </td>
+            <td>
+              <button 
+                class="btn btn-warning btn-sm" 
+                (click)="updateToFillInformation(client)"
+                [disabled]="!isInsert && clientFormGroup.get('id')?.value === client.id">
+                Update
+              </button>
+            </td>
+            <td>
+              <button 
+                class="btn btn-danger btn-sm" 
+                (click)="delete(client.id)"
+                [disabled]="!isInsert && clientFormGroup.get('id')?.value === client.id">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredClients.length === 0">
+            <td colspan="6" class="text-center text-muted">
+              <em>{{ clients.length === 0 ? 'No clients found' : 'No clients match your filter criteria' }}</em>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

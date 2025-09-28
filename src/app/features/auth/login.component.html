@@ -1,0 +1,71 @@
+<div class="login-container">
+  <div class="login-wrapper">
+    <div class="login-form-section">
+      <div class="form-header">
+        <h2>Log in / Sign Up On BugQuest</h2>
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <div class="form-group">
+          <label for="email">Email Address:</label>
+          <input
+            type="email"
+            id="email"
+            formControlName="email"
+            class="form-control"
+            placeholder="abc@xyz.com">
+          <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched" 
+               class="error-message">
+            Please enter a valid email address
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password:</label>
+          <input
+            type="password"
+            id="password"
+            formControlName="password"
+            class="form-control"
+            placeholder="......">
+          <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched" 
+               class="error-message">
+            Password must be at least 10 characters long
+          </div>
+        </div>
+
+        <div class="form-options">
+          <label class="checkbox-label">
+            <input type="checkbox" formControlName="rememberMe">
+            <span class="checkmark"></span>
+            Remember me
+          </label>
+          <a href="#" class="forgot-password">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="login-btn" [disabled]="!loginForm.valid">
+          Log in
+        </button>
+      </form>
+
+      
+
+      <div class="signup-link">
+        <p>Don't have an account? <a routerLink="/signup" class="signup-text">Sign up</a></p>
+      </div>
+    </div>
+
+    <div class="login-info-section">
+      <div class="info-content">
+        <h1 class="brand-name">Circle</h1>
+        <p class="info-text">
+          Lorem Ipsum is simply dummy text of the printing and typesetting industry. 
+          Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
+          when an unknown printer took a galley of type and scrambled it to make a type 
+          specimen book.
+        </p>
+        <button class="learn-more-btn">Learn More</button>
+      </div>
+    </div>
+  </div>
+</div>

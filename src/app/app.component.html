@@ -1,0 +1,11 @@
+<div class="d-flex flex-row" *ngIf="showNavbar; else fullScreen">
+  <app-sidebar></app-sidebar>
+  <div class="main-content flex-grow-1">
+    <router-outlet></router-outlet>
+  </div>                  
+</div>
+
+<ng-template #fullScreen>
+  <!-- Full-screen layout without navbar -->
+  <router-outlet></router-outlet>
+</ng-template>

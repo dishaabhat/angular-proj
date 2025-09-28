@@ -1,0 +1,46 @@
+<div class="sidebar-container">
+  <a routerLink="/" class="brand">
+    <span class="brand-name">Issue Tracker</span>
+  </a>
+  <hr>
+  <ul class="nav-links">
+  <li>
+    <a routerLink="/project" routerLinkActive="active-link" class="nav-link">
+      <i class="bi bi-archive me-2"></i> Project
+    </a>
+  </li>
+  <li>
+    <a routerLink="/user" routerLinkActive="active-link" class="nav-link">
+      <i class="bi bi-people me-2"></i> Users
+    </a>
+  </li>
+  <li>
+    <a routerLink="/client" routerLinkActive="active-link" class="nav-link">
+      <i class="bi bi-archive me-2"></i> Client
+    </a>
+  </li>
+  <li>
+    <a routerLink="/sprint" routerLinkActive="active-link" class="nav-link">
+      <i class="bi bi-person-workspace me-2"></i> Sprint
+    </a>
+  </li>
+  <li>
+    <a routerLink="/issue" routerLinkActive="active-link" class="nav-link">
+      <i class="bi bi-person-raised-hand me-2"></i> Issue
+    </a>
+  </li>
+</ul>
+
+  <hr>
+  <div class="user-dropdown dropdown">
+    <a routerLink="#" class="dropdown-toggle" id="dropdownUser" data-bs-toggle="dropdown" aria-expanded="false">
+      <img src="https://www.dummyimage.com/600x600/fff/000" alt="user" class="user-img">
+      <span class="user-name">Admin</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownUser">
+      <li><a class="dropdown-item" routerLink="#">Profile</a></li>
+      <li><hr class="dropdown-divider"></li>
+      <li><a class="dropdown-item" routerLink="#">Sign out</a></li>
+    </ul>
+  </div>
+</div>

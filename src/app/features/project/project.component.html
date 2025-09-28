@@ -1,0 +1,88 @@
+<div class="project-page-container d-flex flex-column align-items-center py-5">
+
+  <!-- Create Project Card -->
+  <div class="card project-card form-card mb-4">
+    <div class="card-header">
+      Create Project
+    </div>
+    <div class="card-body p-3">
+      <form [formGroup]="projectFormGroup" class="form-group">
+        <input type="hidden" formControlName="id">
+
+        <!-- Name and Owner -->
+        <div class="mb-3 d-flex gap-3">
+          <div class="flex-fill">
+            <label for="name" class="form-label">Project Name</label>
+            <input type="text" id="name" class="form-control" formControlName="name">
+          </div>
+          <div class="flex-fill">
+            <label for="owner" class="form-label">Owner</label>
+            <select id="owner" class="form-select" formControlName="owner">
+              <option value="">Select Owner</option>
+              <option *ngFor="let user of users" [value]="user.id">{{user.username}}</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea id="description" class="form-control" formControlName="description"></textarea>
+        </div>
+
+        <!-- Client -->
+        <div class="mb-3">
+          <label for="client" class="form-label">Client</label>
+          <select id="client" class="form-select" formControlName="client">
+            <option value="">Select Client</option>
+            <option *ngFor="let client of clients" [value]="client.id">{{client.name}}</option>
+          </select>
+        </div>
+
+        <!-- Buttons -->
+        <div *ngIf="isInsert">
+          <button (click)="insert()" type="button" class="btn btn-success w-100 mt-3">Create Project</button>
+        </div>
+
+        <div *ngIf="!isInsert" class="d-flex gap-2">
+          <button (click)="update()" type="button" class="btn btn-warning w-50 mt-3">Update Project</button>
+          <button (click)="revert()" type="button" class="btn btn-primary w-50 mt-3">Revert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Show Projects Card -->
+  <div class="card project-card table-card">
+    <div class="card-header">
+      Show Projects
+    </div>
+    <div class="card-body table-responsive p-3">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Owner</th>
+            <th>Description</th>
+            <th>Client</th>
+            <th>Update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let project of projects">
+            <td>{{project.id}}</td>
+            <td>{{project.name}}</td>
+            <td>{{project.owner.username}}</td>
+            <td>{{project.description}}</td>
+            <td>{{project.client.name}}</td>
+            <td><button class="btn btn-warning btn-sm" (click)="updateProjectDetailToPreFillInfo(project)">Update</button></td>
+            <td><button class="btn btn-danger btn-sm" (click)="delete(project.id)">Delete</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>

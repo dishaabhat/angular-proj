@@ -1,0 +1,214 @@
+<div class="user-page-container d-flex flex-column align-items-center py-5">
+
+  <!-- Create User Card -->
+  <div class="card user-card form-card mb-4">
+    <div class="card-body card-header">
+      Create User
+    </div>
+    <div class="card-body">
+      <form [formGroup]="usersFormGroup" class="form-group p-3">
+        <input type="hidden" formControlName="id">
+
+        <div class="mb-3">
+          <label for="username" class="form-label">User Name</label>
+          <input 
+            type="text" 
+            id="username" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('username')"
+            formControlName="username"
+            placeholder="Enter username (3-20 characters, letters, numbers, underscore only)">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('username')">
+            {{ getFieldError('username') }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input 
+            type="email" 
+            id="email" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('email')"
+            formControlName="email"
+            placeholder="Enter valid email address">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('email')">
+            {{ getFieldError('email') }}
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input 
+            type="password" 
+            id="password" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('password')"
+            formControlName="password"
+            placeholder="Min 8 chars: 1 uppercase, 1 lowercase, 1 number, 1 special char">
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('password')">
+            {{ getFieldError('password') }}
+          </div>
+          <div class="form-text">
+            Password must contain at least 8 characters with uppercase, lowercase, number, and special character (@$!%*?&)
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="role" class="form-label">Role</label>
+          <select 
+            id="role" 
+            class="form-control"
+            [class.is-invalid]="isFieldInvalid('role')"
+            formControlName="role">
+            <option value="">Please select the role</option>
+            <option value="ADMIN">Admin</option>
+            <option value="PROJECT_OWNER">Project Owner</option>
+            <option value="DEVELOPER">Developer</option>
+            <option value="TESTER">Tester</option>
+          </select>
+          <div class="invalid-feedback" *ngIf="isFieldInvalid('role')">
+            {{ getFieldError('role') }}
+          </div>
+        </div>
+
+        <div *ngIf="isInsert">
+          <button 
+            (click)="insertData()" 
+            type="button" 
+            class="btn btn-success w-100 mt-3"
+            [disabled]="!isFormValid()">
+            Insert Data
+          </button>
+        </div>
+
+        <div *ngIf="!isInsert" class="d-flex gap-2">
+          <button 
+            (click)="update()" 
+            type="button" 
+            class="btn btn-warning w-50 mt-3"
+            [disabled]="!isFormValid()">
+            Update User
+          </button>
+          <button (click)="revert()" type="button" class="btn btn-primary w-50 mt-3">Revert</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Filter Card -->
+  <div class="card user-card form-card mb-4" style="width: 700px; min-height: auto;">
+    <div class="card-header">
+      Filter Users
+    </div>
+    <div class="card-body">
+      <form [formGroup]="filterForm" class="form-group p-3">
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="nameFilter" class="form-label">Name</label>
+            <input 
+              type="text" 
+              id="nameFilter" 
+              class="form-control" 
+              formControlName="nameFilter"
+              placeholder="Filter by name">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="emailFilter" class="form-label">Email</label>
+            <input 
+              type="text" 
+              id="emailFilter" 
+              class="form-control" 
+              formControlName="emailFilter"
+              placeholder="Filter by email">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label for="roleFilter" class="form-label">Role</label>
+            <select 
+              id="roleFilter" 
+              class="form-control" 
+              formControlName="roleFilter">
+              <option value="">All Roles</option>
+              <option value="ADMIN">Admin</option>
+              <option value="PROJECT_OWNER">Project Owner</option>
+              <option value="DEVELOPER">Developer</option>
+              <option value="TESTER">Tester</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <button 
+              type="button" 
+              class="btn btn-secondary w-100" 
+              (click)="clearFilters()">
+              Clear Filters
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Show Users Card -->
+  <div class="card user-card table-card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span>Show Users</span>
+      <small class="text-muted">
+        Showing {{ filteredUsers.length }} of {{ users.length }} users
+      </small>
+    </div>
+    <div class="card-body table-responsive p-3">
+      <table class="table table-striped mb-0">
+        <thead>
+          <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Update</th>
+            <th>Delete</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers" [class.table-warning]="!isInsert && usersFormGroup.get('id')?.value === user.id">
+            <td>{{user.id}}</td>
+            <td>{{user.username}}</td>
+            <td>{{user.email}}</td>
+            <td>
+              <span class="badge" 
+                    [class.bg-danger]="user.role === 'ADMIN'"
+                    [class.bg-warning]="user.role === 'PROJECT_OWNER'"
+                    [class.bg-info]="user.role === 'DEVELOPER'"
+                    [class.bg-success]="user.role === 'TESTER'">
+                {{user.role}}
+              </span>
+            </td>
+            <td>
+              <button 
+                class="btn btn-warning btn-sm" 
+                (click)="getFetchData(user)"
+                [disabled]="!isInsert && usersFormGroup.get('id')?.value === user.id">
+                Update
+              </button>
+            </td>
+            <td>
+              <button 
+                class="btn btn-danger btn-sm" 
+                (click)="deleteUser(user.id)"
+                [disabled]="!isInsert && usersFormGroup.get('id')?.value === user.id">
+                Delete
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredUsers.length === 0">
+            <td colspan="6" class="text-center text-muted">
+              <em>{{ users.length === 0 ? 'No users found' : 'No users match your filter criteria' }}</em>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
